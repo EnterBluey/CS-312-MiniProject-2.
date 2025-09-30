@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Quiz Endpage </title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+      <div class="quiz-container">
+        <h1> Quiz Has Been Finished! </h1>
+
+            <h2> Leaderboard </h2>
+            <!-- The leaderboard will be below here -->
+            <ul id="leaderboard">
+          <li>Loading leaderboard...</li>
+        </ul>
+
+        <button onclick="window.location.href='/'">Retake Quiz?</button>
+
+        <script>
+          // Fetch and display leaderboard dynamically
+          fetch("/leaderboard")
+            .then(res => res.json())
+            .then(data => {
+              const lb = document.getElementById("leaderboard");
+              lb.innerHTML = "";
+
+              if (data.length === 0) {
+                lb.innerHTML = "<li> No scores yet. Take the quiz! </li>";
+              } 
+              else {
+                data.forEach((entry, index) => {
+                const li = document.createElement("li");
+                li.textContent = `Rank ${index + 1}: ${entry.name} - ${entry.score}`;
+                lb.appendChild(li);
+              });
+            }
+          })
+          .catch(err => console.error("Failed to load leaderboard:", err));
+        </script>
+      </div>
+    </div>
+</body>
+</html>
